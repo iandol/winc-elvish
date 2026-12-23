@@ -1,0 +1,87 @@
+# Elvish - Winc runtime syntax definition.
+# Ported from the Elvish VS Code extension's TextMate grammar
+# (syntaxes/elvish.tmLanguage.json, BSD-2-Clause).
+
+language elvish
+name Elvish
+extensions elv
+interpreters elvish
+comment line "#"
+indent-after "{"
+editor single-quotes
+
+keywords keyword
+  var set tmp with del fn use pragma for while try if elif else catch finally
+keywords operator
+  and or coalesce
+keywords builtin
+  _ after-chdir all args assoc base before-chdir before-exit benchmark bool break buildinfo call cd compact
+  compare conj constantly continue count defer deprecate derender-styledown dissoc drop each echo eq eval
+  exact-num exec exit external fail false fg from-json from-lines from-terminated get-env has-env
+  has-external has-key has-value inexact-num is keep-if keys kind-of make-map multi-error nil nop not
+  not-eq notify-bg-job-success ns num num-bg-jobs ok one only-bytes only-values order paths peach pid
+  pprint print printf put pwd rand randint range read-bytes read-line read-upto render-styledown repeat
+  repr resolve return run-parallel search-external set-env show sleep slurp src styled styled-segment take
+  tilde-abbr time to-json to-lines to-string to-terminated true unset-env use-mod value-out-indicator
+  version wcswidth
+role word after use -> namespace
+
+mode code
+  @spaces
+  /#.*/   comment
+  /"/   string push double
+  /'/   string push single
+  /\{[ \t]*\|/   separator push lambda
+  /(?:var|set|tmp|with|del)/   keyword ahead /[ \t]/ push binding
+  /for/   keyword ahead /[ \t]/ push for-var
+  /catch/   keyword ahead /[ \t]/ push catch-var
+  /fn/   keyword ahead /[ \t]/ push fn-name
+  /\$@?[A-Za-z_][A-Za-z0-9_:~-]*/   variable
+  /&[A-Za-z_][A-Za-z0-9_-]*/   property
+  /-{1,2}[A-Za-z][A-Za-z0-9_-]*/   text
+  /(?:==s|!=s|<=s|>=s|==|!=|<=|>=)/   builtin
+  /0[xX][0-9a-fA-F_]+/   number
+  /0[bB][01_]+/   number
+  /0[oO][0-7_]+/   number
+  /[0-9][0-9_]*(?:\.[0-9_]+)?(?:[eE][+-]?[0-9]+)?/   number
+  /[A-Za-z_][A-Za-z0-9_:~-]*/   word
+  /(?:>>|>&|<&|<>|[|&;=<>?*\\])/   operator
+  /[(){}\[\],]/   separator
+
+mode double kind string
+  /\\./   escape
+  /"/   string pop
+  /[^"\\]+/   string
+
+mode single kind string
+  /''/   string
+  /'/   string pop
+  /[^']+/   string
+
+mode lambda eol-pop
+  @spaces
+  /@?[A-Za-z_][A-Za-z0-9_:~-]*/   variable
+  /\|/   separator pop
+  /\}/   separator pop
+
+mode binding eol-pop
+  @spaces
+  /[A-Za-z_][A-Za-z0-9_:~-]*/   variable
+  /#.*/   comment pop
+  /[|;=]/   operator pop
+  /[)}\]]/   separator pop
+
+mode for-var eol-pop
+  @spaces
+  /[A-Za-z_][A-Za-z0-9_:~-]*/   variable pop
+
+mode catch-var eol-pop
+  @spaces
+  /[A-Za-z_][A-Za-z0-9_:~-]*/   variable pop
+
+mode fn-name eol-pop
+  @spaces
+  /[A-Za-z_][A-Za-z0-9_:~-]*/   function pop
+
+fragment spaces
+  /[ \t]+/   skip

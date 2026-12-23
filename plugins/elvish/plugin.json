@@ -1,0 +1,129 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "iandol.elvish",
+  "name": "Elvish",
+  "description": "Elvish language support: syntax highlighting, snippets, run and compile checks, and the built-in Elvish language server (elvish -lsp).",
+  "version": "1.0.0",
+  "winc": ">=0.3.978",
+  "license": "BSD-2-Clause",
+  "permissions": [
+    { "kind": "process", "command": "elvish" }
+  ],
+  "requires": [
+    {
+      "program": "elvish",
+      "message": "Install Elvish (0.18 or later) and make sure the elvish program is on PATH. Syntax highlighting works without it; running files and the built-in language server (elvish -lsp) need it.",
+      "url": "https://elv.sh/get/"
+    }
+  ],
+  "problemPatterns": {
+    "elvish": [
+      {
+        "regexp": "^\\s+(.+?):(\\d+):(\\d+)(?:-\\d+)?: (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      },
+      {
+        "regexp": "^(.+?):(\\d+):(\\d+)(?:-\\d+)?: (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "message": 4
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "elvish",
+        "name": "Elvish",
+        "extensions": ["elv"],
+        "grammar": "grammars/elvish.syntax",
+        "lineComments": ["#"],
+        "indentAfter": ["{", "[", "("],
+        "singleQuotes": true,
+        "nameChars": [":", "~", "-"],
+        "editor": { "tabWidth": 4 },
+        "folding": { "imports": "^\\s*use\\b" }
+      },
+      {
+        "id": "elvish-transcript",
+        "name": "Elvish transcript",
+        "extensions": ["elvts"],
+        "grammar": "grammars/elvish-transcript.syntax",
+        "lineComments": ["//"],
+        "editor": { "tabWidth": 4 }
+      }
+    ],
+    "languageServers": [
+      {
+        "language": "elvish",
+        "command": "elvish",
+        "args": ["-lsp"]
+      }
+    ],
+    "snippets": [
+      { "language": "elvish", "path": "snippets/elvish.json" }
+    ],
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "Run Elvish File",
+        "shell": false,
+        "command": "elvish",
+        "args": ["${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": { "languages": ["elvish"] },
+        "problemPattern": "elvish"
+      },
+      {
+        "id": "check-file",
+        "title": "Check Elvish File",
+        "shell": false,
+        "command": "elvish",
+        "args": ["-compileonly", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "save": "file",
+        "when": { "languages": ["elvish"] },
+        "problemPattern": "elvish"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "iandol.elvish.run-file",
+        "where": "toolbar",
+        "title": "Run Elvish File",
+        "icon": "winc:run",
+        "when": { "languages": ["elvish"] }
+      },
+      {
+        "command": "iandol.elvish.check-file",
+        "where": "toolbar",
+        "title": "Check Elvish File",
+        "icon": "winc:check",
+        "when": { "languages": ["elvish"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "iandol.elvish.run-file",
+        "where": ["file", "tab", "editor"],
+        "title": "Run Elvish File",
+        "when": { "languages": ["elvish"] }
+      },
+      {
+        "command": "iandol.elvish.check-file",
+        "where": ["file", "tab", "editor"],
+        "title": "Check Elvish File",
+        "when": { "languages": ["elvish"] }
+      }
+    ]
+  }
+}
