@@ -15,7 +15,14 @@ language server built into Elvish itself (`elvish -lsp`).
   - `$variables` (including `$@list` and `$E:NAME`), options (`&name`), numbers
     (decimal, hex, octal, binary and floats), double-quoted strings with escapes
     and raw single-quoted strings (including `''` escapes)
-  - lambda signatures (`{|a b| ... }`), variable declarations and `for`/`catch`
+  - qualified names are split into parts: the module prefix (`edit:`, `str:`,
+    `cmds:`, …) uses the namespace colour and the member uses the function
+    colour — or the variable colour on the left-hand side of `set`/`var`/… —
+    with nested namespaces such as `edit:insert:binding` colouring each prefix
+  - module specs after `use` (including an alias), lambda signatures with
+    options and default values (`|&opt=value @rest|`) and the names defined by
+    `edit:add-var name~`
+  - lambda signatures (`{|a b ... }`), variable declarations and `for`/`catch`
     bindings, comments, operators and separators
 - **Language server**: starts `elvish -lsp`, Elvish's built-in LSP server, which
   provides diagnostics, completion and hover. Winc shows language server

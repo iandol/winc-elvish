@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1
+
+- Fix syntax highlighting leaking between lines: the declaration, `for`,
+  `catch` and `fn` name modes no longer stay open when a line contains
+  brackets, quotes or pipes, so `set edit:abbr['||'] = '| less'` and following
+  lines keep their colours.
+- Highlight qualified names by part: the module prefix (`edit:`, `str:`,
+  `cmds:`, …) uses the namespace colour and the member (`add-var`, `abbr`)
+  the function or variable colour, including nested namespaces such as
+  `edit:insert:binding`.
+- Highlight module specs after `use`, lambda option defaults (`&opt=value`)
+  and names defined with `edit:add-var name~`.
+
 ## 1.0.0
 
 - Initial release.
