@@ -5,7 +5,7 @@
   "id": "iandol.elvish",
   "name": "Elvish",
   "description": "Elvish language support: syntax highlighting, snippets, run and compile checks, and the built-in Elvish language server (elvish -lsp).",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "winc": ">=0.3.978",
   "license": "BSD-2-Clause",
   "permissions": [

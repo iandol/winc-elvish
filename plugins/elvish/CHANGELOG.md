@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- Fix the `lhs` mode staying open after `}` and `)`: in
+  `try { del x } catch e { echo $e }` the `catch`, `e` and `echo` tokens keep
+  their keyword, variable and builtin colours instead of turning into variable
+  names, and the same applies to code after `}`/`)` on the same line.
+- The `use` path mode also pops on `}`/`)`, so `try { use str } catch e { … }`
+  no longer colours the rest of the line as a namespace.
+
 ## 1.0.1
 
 - Fix syntax highlighting leaking between lines: the declaration, `for`,
