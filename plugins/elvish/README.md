@@ -13,8 +13,12 @@ language server built into Elvish itself (`elvish -lsp`).
     `while`, `try`, `if`, `elif`, `else`, `catch`, `finally`), operator words
     (`and`, `or`, `coalesce`) and the standard builtin functions
   - `$variables` (including `$@list` and `$E:NAME`), options (`&name`), numbers
-    (decimal, hex, octal, binary and floats), double-quoted strings with escapes
-    and raw single-quoted strings (including `''` escapes)
+    (decimal, hex, octal, binary, floats and rationals such as `1/2`),
+    double-quoted strings with the full escape syntax (`\x41`, `\101`,
+    `\u0041`, `\^I`, `\cI`, …) and raw single-quoted strings (including `''`
+    escapes)
+  - barewords (including digit-leading names like `2to3` or `7z`), wildcards
+    (`*`, `?`, `**`) and their modifiers (`*[set:abc]`, `**[type:dir]`)
   - qualified names are split into parts: the module prefix (`edit:`, `str:`,
     `cmds:`, …) uses the namespace colour and the member uses the function
     colour — or the variable colour on the left-hand side of `set`/`var`/… —
@@ -28,9 +32,11 @@ language server built into Elvish itself (`elvish -lsp`).
   provides diagnostics, completion and hover. Winc shows language server
   features only while the Language Servers module is on and servers are enabled
   for the project.
-- **Snippets** from the Elvish VS Code extension: `lambda`, `var`, `set`, `tmp`,
-  `if`, `if-else`, `while`, `while-else`, `for`, `for-else`, `try-catch`,
-  `try-finally`, `fn` and `pragma`.
+- **Snippets** from the Elvish VS Code extension plus additions: `lambda`,
+  `var`, `set`, `tmp`, `if`, `if-else`, `if-elif`, `while`, `while-else`, `for`,
+  `for-else`, `try-catch`, `try-catch-else-finally`, `try-finally`, `fn`,
+  `pragma`, `use`, `use-relative`, `use-alias`, `with`, `del`, `exc` (exception
+  capture `?(…)`) and `edit:add-var`.
 - **Run Elvish File** runs the current file with `elvish` in the terminal;
   errors reported as `file:line:column` are matched to the Problems list.
 - **Check Elvish File** runs `elvish -compileonly` in the background and turns

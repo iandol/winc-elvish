@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.3
+
+- Syntax highlighting: rational numbers (`1/2`, `0x10/100`), the full set of
+  double-quoted escapes (`\x41`, `\101`, `\u0041`, `\^I`, `\cI`, …),
+  digit-leading barewords (`2to3`, `7z`, `2024-01-01`) and wildcard modifiers
+  (`*[set:abc]`, `**[type:dir]`) now keep their colours; wildcard modifiers no
+  longer look like `namespace:function` names.
+- Snippets: add `use` (plain, relative and alias), `with`, `del`, `if-elif`,
+  the full `try`/`catch`/`else`/`finally` form, exception capture `?(…)` and
+  `edit:add-var`; fix the `fn` snippet so the name and argument list are
+  separate tab stops; add descriptions to all snippets.
+
 ## 1.0.2
 
 - Fix the `lhs` mode staying open after `}` and `)`: in
